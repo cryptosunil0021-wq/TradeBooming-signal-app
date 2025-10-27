@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: tradebooming-backend
+    runtime: python
+    region: singapore
+    branch: main
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn server:app --host 0.0.0.0 --port $PORT --workers 1
+    envVars:
+      - key: MONGO_URL
+        value: "mongodb+srv://sunil0021:Sunil1998@tradebooming.d2dwwdf.mongodb.net/tradebooming?retryWrites=true&w=majority&tls=true"
+      - key: DB_NAME
+        value: tradebooming_db
+      - key: JWT_SECRET
+        value: tradebooming-secret-key-2025
+      - key: CORS_ORIGINS
+        value: "https://tradebooming-4-0.onrender.com"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+
+  - type: web
+    name: tradebooming-frontend
+    runtime: node
+    region: singapore
+    branch: main
+    buildCommand: cd frontend && yarn install && yarn build && yarn global add serve
+    startCommand: cd frontend && serve -s build -l $PORT
+    envVars:
+      - key: REACT_APP_BACKEND_URL
+        value: "https://tradebooming-backend.onrender.com"
