@@ -1,0 +1,6 @@
+Icon placeholder - 192x192
+Aapko real icon banana hoga using:
+1. Online tool: https://www.favicon-generator.org/
+2. Ya apna logo upload karein
+3. 192x192 size select karein
+4. Download karke yahan replace karein
